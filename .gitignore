@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.ckpt
+*.pt
+*.pth
+logs/
+lightning_logs/
+data/
+*.log
+.idea/
+.vscode/

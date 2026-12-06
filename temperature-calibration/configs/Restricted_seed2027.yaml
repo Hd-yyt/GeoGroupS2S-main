@@ -1,0 +1,196 @@
+model_args:
+  model_name: GeoGroupS2S_Routing20261025_Restricted_Seed2027
+  architecture: CirTStaticGroupHeads
+  input_size: 63
+  output_size: 63
+  learning_rate: 0.006
+  weight_decay: 0.0001
+  num_workers: 2
+  epochs: 12
+  t_max: 12
+  pred_len: 2
+  only_headline: false
+  embed_dim: 256
+  depth: 8
+  decoder_depth: 2
+  num_heads: 16
+  mlp_ratio: 4.0
+  drop_path: 0.08
+  drop_rate: 0.08
+  coord_in_chans: 2
+  static_in_chans: 2
+  use_sfno_stem: true
+  sfno_modes_h: 48
+  sfno_modes_w: 64
+  use_vertical_mixer: true
+  pressure_vars: 6
+  pressure_levels: 10
+  single_vars_count: 3
+  vertical_mixer_drop: 0.02
+  enable_augmentation: false
+  surface_channel_indices:
+  - 62
+  upper_channel_indices:
+  - 5
+  - 7
+  - 25
+  - 27
+  target_channel_weights:
+    2m_temperature: 1.6
+    10m_u_component_of_wind: 1.7
+    10m_v_component_of_wind: 1.7
+    geopotential-500: 1.3
+    geopotential-850: 1.3
+    temperature-500: 1.3
+    temperature-850: 1.3
+  aux_loss_groups:
+    surface:
+    - 2m_temperature
+    - 10m_u_component_of_wind
+    - 10m_v_component_of_wind
+    upper_air:
+    - geopotential-500
+    - geopotential-850
+    - temperature-500
+    - temperature-850
+  surface_aux_weight: 0.2
+  upper_aux_weight: 0.35
+  upper_consistency_targets:
+  - geopotential-500
+  - geopotential-850
+  upper_consistency_weight: 0.12
+  upper_pattern_target_weights:
+    geopotential-500: 1.0
+    geopotential-850: 1.0
+  upper_pattern_weight: 0.16
+  static_gate_init: -2.0
+  surface_gate_init: -2.0
+  upper_gate_init: -0.5
+  use_mass_head: false
+  use_pressure_aware_mixer: false
+  use_horizon_upper_heads: false
+  use_pressure_weighted_loss: false
+  base_input_size: 63
+  use_history_adapter: false
+  use_history_memory_branch: false
+  use_surface_residual_calibration: true
+  surface_residual_hidden: 64
+  surface_residual_gate_init: -1.2
+  surface_residual_use_coords: true
+  surface_residual_use_history: true
+  use_wind_residual_calibration: false
+  wind_channel_indices:
+  - 60
+  - 61
+  wind_vector_consistency_weight: 0.04
+  wind_direction_weight: 0.2
+  wind_gradient_consistency_weight: 0.02
+  wind_geostrophic_consistency_weight: 0.0
+  wind_vector_indices:
+  - 60
+  - 61
+  seed: 2027
+  upper_head_static_slot: true
+  upper_head_use_static: false
+  residual_head_mode: grouped
+data_args:
+  batch_size: 12
+  train_years:
+  - 1979
+  - 1980
+  - 1981
+  - 1982
+  - 1983
+  - 1984
+  - 1985
+  - 1986
+  - 1987
+  - 1988
+  - 1989
+  - 1990
+  - 1991
+  - 1992
+  - 1993
+  - 1994
+  - 1995
+  - 1996
+  - 1997
+  - 1998
+  - 1999
+  - 2000
+  - 2001
+  - 2002
+  - 2003
+  - 2004
+  - 2005
+  - 2006
+  - 2007
+  - 2008
+  - 2009
+  - 2010
+  - 2011
+  - 2012
+  - 2013
+  - 2014
+  - 2015
+  - 2016
+  test_years:
+  - 2018
+  val_years:
+  - 2017
+  data_dir: data/S2S
+  n_step: 28
+  lead_time: 15
+  single_vars:
+  - 10m_u_component_of_wind
+  - 10m_v_component_of_wind
+  - 2m_temperature
+  pred_single_vars:
+  - 10m_u_component_of_wind
+  - 10m_v_component_of_wind
+  - 2m_temperature
+  pred_pressure_vars:
+  - geopotential
+  - specific_humidity
+  - temperature
+  - u_component_of_wind
+  - v_component_of_wind
+  - vertical_velocity
+  static_feature_names:
+  - orography
+  - land_sea_mask
+  static_feature_path: data/S2S/static/static_features_1.5deg.npz
+  max_open_cache_shards: 2
+  history_lite:
+    enabled: true
+    variables:
+    - geopotential-500
+    - geopotential-850
+    - temperature-850
+    - 2m_temperature
+    - 10m_u_component_of_wind
+    - 10m_v_component_of_wind
+    lags: []
+    include_lagged: false
+    include_tendencies: false
+    include_means: true
+    include_mean_anomalies: false
+    mean_windows:
+    - 7
+    - 14
+    - 28
+trainer_args:
+  accelerator: gpu
+  devices: 1
+  precision: 16-mixed
+  gradient_clip_val: 0.5
+  log_every_n_steps: 1
+  num_sanity_val_steps: 0
+  benchmark: true
+  check_val_every_n_epoch: 1
+  early_stop: true
+  early_stop_monitor: val_loss
+  early_stop_mode: min
+  early_stop_patience: 3
+  early_stop_min_delta: 0.001
+  early_stop_check_finite: true

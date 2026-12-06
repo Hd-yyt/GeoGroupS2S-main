@@ -1,0 +1,21 @@
+# Environment recorded for the final local runs.
+# Install a CUDA-compatible PyTorch build for the target machine first.
+torch==2.11.0
+lightning==2.0.9
+numpy==1.25.2
+scipy==1.12.0
+pandas==2.0.3
+PyYAML==6.0.1
+xarray==2023.8.0
+zarr==2.18.2
+timm==0.9.7
+einops==0.7.0
+torchist==0.2.1
+xskillscore==0.0.29
+tensorboard==2.14.0
+gcsfs==2024.12.0
+cfgrib==0.9.10.4
+eccodes==1.2.0
+global-land-mask==1.0.0
+ensaio==0.7.0
+tqdm==4.66.1
